@@ -1,5 +1,9 @@
 This repo is used by the Web Payments Working Group to discuss encryption and digital signatures for use with Payment Request API.
 
+Proposals:
+ * [Encryption](https://github.com/w3c/webpayments-crypto/wiki/Encryption)
+ * [Signatures](https://github.com/w3c/webpayments-crypto/wiki/Signatures)
+
 Questions? Write <public-payments-wg@w3.org>
 
 # Background and Acknowledgments
