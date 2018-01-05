@@ -8,13 +8,27 @@ Any tampering would be detectable by payment handlers verifying the signature.
 * These fields are signed by the requestor with a private key (either the merchant's or their processor's); the corresponding public key is provided in the request via a certificate.
 
 ## Example
+### Pre signing
+
       { 
         supportedMethods: "https://example.com/bobpay",
         data: {
-          signedData: {
+          dataToBeSigned: {
             merchantIdentifier: "XXXX",
             bobPaySpecificField: true
           },
+          unsignedData: {...},
+          dataSecurity: {
+            signatureCertPath: "public.pem"
+          }
+        }
+      }
+
+## Post signing
+
+      { 
+        supportedMethods: "https://example.com/bobpay",
+        data: {
           unsignedData: {...},
           dataSecurity: {
             signature: {...},
@@ -23,8 +37,9 @@ Any tampering would be detectable by payment handlers verifying the signature.
         }
       }
 
+
 # Data Model
-* `signedData` includes those request fields that must be signed according to the payment method. Changes to signedData would result in an invalid `signature`.
+* `dataToBeSigned` includes those request fields that must be signed according to the payment method. 
 * `unsignedData` includes the request fields that are not signed. This list is mutually exclusive of signedData.
 * `signature` is a JOSE JWS signature using JWS JSON Serialization.
 * `signatureCertPath` designates a certificate that includes the requestor's public key. It is a (URL) path relative to the origin of the requestor (whether merchant or provider).
@@ -42,10 +57,11 @@ Any tampering would be detectable by payment handlers verifying the signature.
 
 To prevent tampering of the responseEncryptionKey we use a "double envelope" approach:
 
+## Pre signing
       {
         supportedMethods: "https://example.com/bobpay",
         data: {
-          signedData: {
+          dataToBeSigned: {
             plainData: {
               merchantIdentifier: "XXXX",
               bobPaySpecificField: true
@@ -54,6 +70,17 @@ To prevent tampering of the responseEncryptionKey we use a "double envelope" app
               responseEncryptionKey{...}
             }
           },
+          unsignedData: {...},
+          dataSecurity: {
+            signatureCertPath: "public.pem"
+          }
+        }
+      }
+
+## Post Signing
+      {
+        supportedMethods: "https://example.com/bobpay",
+        data: {
           unsignedData: {...},
           dataSecurity: {
             signature: {...},
