@@ -57,7 +57,8 @@ Any tampering would be detectable by payment handlers verifying the signature.
 
 To prevent tampering of the responseEncryptionKey we use a "double envelope" approach:
 
-## Pre signing
+## Example
+### Pre signing
       {
         supportedMethods: "https://example.com/bobpay",
         data: {
@@ -77,7 +78,7 @@ To prevent tampering of the responseEncryptionKey we use a "double envelope" app
         }
       }
 
-## Post Signing
+### Post Signing
       {
         supportedMethods: "https://example.com/bobpay",
         data: {
