@@ -24,7 +24,7 @@ Any tampering would be detectable by payment handlers verifying the signature.
         }
       }
 
-## Post signing
+### Post signing
 
       { 
         supportedMethods: "https://example.com/bobpay",
