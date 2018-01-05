@@ -26,7 +26,7 @@ Any tampering would be detectable by payment handlers verifying the signature.
 # Data Model
 * `signedData` includes those request fields that must be signed according to the payment method. Changes to signedData would result in an invalid `signature`.
 * `unsignedData` includes the request fields that are not signed. This list is mutually exclusive of signedData.
-* `signature` is a JOSE JWS signature.
+* `signature` is a JOSE JWS signature using JWS JSON Serialization.
 * `signatureCertPath` designates a certificate that includes the requestor's public key. It is a (URL) path relative to the origin of the requestor (whether merchant or provider).
 
 # Additional Considerations
