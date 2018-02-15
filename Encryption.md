@@ -57,3 +57,7 @@ Note that the merchant does not determine which fields the payment handler shoul
 * Encryption could be done either within a payment handler or by the mediator.
 * If the mediator were to take responsibility for the encryption, only the embedded data object would need passing to the payment handler. The payment handler could remain unchanged. However it should be noted that, at least for initial PoC, this is not required and the payment handler should deal with the encryption. This could then be generalized with the creation of standard libraries to aide implementation.
 * This is not a proposal to replace TLS encryption or other transport encryption which occurs from the browser to the merchant and from the browser to the payment handler.
+
+# FAQ
+
+## Why is TLS not sufficient?
