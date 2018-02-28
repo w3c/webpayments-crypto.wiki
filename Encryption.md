@@ -1,6 +1,7 @@
 This is a proposal for a mechanism to encrypt payment method response data for any payment method. End-to-end encryption from payment handler to processor can help address several use cases:
 
-* Encryption of data leaving the browser can lower PCI-DSS assessment burden (for card payments).
+* Encryption of "raw card data" leaving the browser can lower PCI-DSS assessment burden (for card payments).
+* Encryption of "tokenized card data" can reduce the risk that tokenized card information is misused.
 * Encryption of payment handler data can protect against man-in-the-browser (MITB) attacks.
 
 # High-Level Proposal
