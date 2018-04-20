@@ -7,7 +7,7 @@ This is a proposal for a mechanism to encrypt payment method response data for a
 # High-Level Proposal
 
 * The party that calls Payment Request API (whether the merchant or their processor) provides a public key to be used by the payment handler to encrypt the entire response.
-* Only the party who has the corresponding private key (e.g., the gateway) can decrypt the response.
+* Only the party who has the corresponding private key (e.g. the gateway) can decrypt the response.
 * Each payment method defines which response fields are not sensitive. Those fields are returned in the response **along with** the encryption of the full response.
 
 ##  Example
@@ -63,3 +63,5 @@ Note that the merchant does not determine which fields the payment handler shoul
 # FAQ
 
 ## Why is TLS not sufficient?
+
+This specification allows encryption between the payment handler and the payment service provider, in general neither of these parties are at the end of the TLS connection which connects the Browser to the Merchant/Payee. The longer encryption tunnel enables, primarily, the merchant to avoid seeing sensitive data. For example, in the case of card payments, this reduces PCI certification burden.
