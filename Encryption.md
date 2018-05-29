@@ -1,4 +1,4 @@
-See the [Payment Method Encryption Specification](https://rawgit.com/w3c/webpayments-crypto/gh-pages/index.html#howtouse).
+See the [Payment Method Encryption Specification](https://rawgit.com/w3c/webpayments-crypto/gh-pages/).
 
 This is a proposal for a mechanism to encrypt payment method response data for any payment method. End-to-end encryption from payment handler to processor can help address several use cases:
 
